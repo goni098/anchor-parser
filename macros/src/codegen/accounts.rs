@@ -11,11 +11,13 @@ pub fn gen_accounts_mod(idl: &Idl) -> proc_macro2::TokenStream {
         let disc = gen_discriminator(&acc.discriminator);
         let disc_len = acc.discriminator.len();
 
-        let ty_def = idl
-            .types
-            .iter()
-            .find(|ty| ty.name == acc.name)
-            .expect("Account type definition must exist in idl.types");
+        let Some(ty_def) = idl.types.iter().find(|ty| ty.name == acc.name) else {
+            let msg = format!(
+                "IDL error: account '{}' has no corresponding type definition in idl.types",
+                acc.name
+            );
+            return quote! { compile_error!(#msg); };
+        };
 
         let struct_def = gen_type_def(ty_def, &idl.types);
 
@@ -81,15 +83,8 @@ pub fn gen_accounts_mod(idl: &Idl) -> proc_macro2::TokenStream {
             }
         };
 
-        // For BytemuckUnsafe, generate unsafe Pod + Zeroable impls
         let bytemuck_impls = match ty_def.serialization {
-            IdlSerialization::BytemuckUnsafe => {
-                quote! {
-                    unsafe impl ::anchor_parser::__private::Pod for #name {}
-                    unsafe impl ::anchor_parser::__private::Zeroable for #name {}
-                }
-            }
-            IdlSerialization::Bytemuck => {
+            IdlSerialization::Bytemuck | IdlSerialization::BytemuckUnsafe => {
                 quote! {
                     unsafe impl ::anchor_parser::__private::Pod for #name {}
                     unsafe impl ::anchor_parser::__private::Zeroable for #name {}

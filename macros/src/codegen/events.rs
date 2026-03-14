@@ -10,11 +10,13 @@ pub fn gen_events_mod(idl: &Idl) -> proc_macro2::TokenStream {
         let disc = gen_discriminator(&ev.discriminator);
         let disc_len = ev.discriminator.len();
 
-        let ty_def = idl
-            .types
-            .iter()
-            .find(|ty| ty.name == ev.name)
-            .expect("Event type definition must exist in idl.types");
+        let Some(ty_def) = idl.types.iter().find(|ty| ty.name == ev.name) else {
+            let msg = format!(
+                "IDL error: event '{}' has no corresponding type definition in idl.types",
+                ev.name
+            );
+            return quote! { compile_error!(#msg); };
+        };
 
         let struct_def = gen_type_def(ty_def, &idl.types);
 

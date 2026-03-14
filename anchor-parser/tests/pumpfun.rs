@@ -463,7 +463,7 @@ mod tests {
                 program,
             },
             creator,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -515,7 +515,7 @@ mod tests {
                 program,
             },
             idl_authority,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -588,7 +588,7 @@ mod tests {
             seconds_in_a_day,
             day_number,
             pump_token_supply_per_day,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -673,7 +673,7 @@ mod tests {
             amount,
             max_sol_cost,
             track_volume.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -758,7 +758,7 @@ mod tests {
             spendable_sol_in,
             min_tokens_out,
             track_volume.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -820,7 +820,7 @@ mod tests {
                 program,
                 payer,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -858,7 +858,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -899,7 +899,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -981,7 +981,7 @@ mod tests {
             symbol.clone(),
             uri.clone(),
             creator,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1072,7 +1072,7 @@ mod tests {
             uri.clone(),
             creator,
             is_mayhem_mode,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1119,7 +1119,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1160,7 +1160,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1198,7 +1198,7 @@ mod tests {
                 sharing_config,
                 creator_vault,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1242,7 +1242,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1277,7 +1277,7 @@ mod tests {
                 user,
                 system_program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1375,7 +1375,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1416,7 +1416,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1492,7 +1492,7 @@ mod tests {
             },
             amount,
             min_sol_output,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1544,7 +1544,7 @@ mod tests {
                 program,
             },
             creator,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1594,7 +1594,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1635,7 +1635,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1710,7 +1710,7 @@ mod tests {
             creator_fee_basis_points,
             set_creator_authority,
             admin_set_creator_authority,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1753,7 +1753,7 @@ mod tests {
                 program,
             },
             whitelist_pda,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1794,7 +1794,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1837,7 +1837,7 @@ mod tests {
                 program,
             },
             enabled,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1880,7 +1880,7 @@ mod tests {
                 program,
             },
             enabled,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1921,7 +1921,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,

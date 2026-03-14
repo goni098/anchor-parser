@@ -72,7 +72,7 @@
 //!     &instructions::SwapAccounts { /* ... */ },
 //!     amount,
 //!     min_out,
-//! );
+//! )?;
 //! ```
 
 /// Generates a module from an Anchor IDL JSON file.

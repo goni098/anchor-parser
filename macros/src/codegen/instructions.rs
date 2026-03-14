@@ -93,7 +93,7 @@ pub fn gen_instructions_mod(idl: &Idl) -> proc_macro2::TokenStream {
                 let name = format_ident!("{}", arg.name);
                 quote! {
                     BorshSerialize::serialize(&#name, &mut __ix_data)
-                        .expect("Failed to serialize instruction argument");
+                        .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidInput, e))?;
                 }
             })
             .collect();
@@ -116,7 +116,7 @@ pub fn gen_instructions_mod(idl: &Idl) -> proc_macro2::TokenStream {
                 program_id: &Pubkey,
                 #accounts_param
                 #(#fn_params,)*
-            ) -> Instruction {
+            ) -> Result<Instruction, std::io::Error> {
                 let mut __ix_data = Vec::with_capacity(256);
                 // Write discriminator
                 let __disc: &[u8] = &#disc;
@@ -124,11 +124,11 @@ pub fn gen_instructions_mod(idl: &Idl) -> proc_macro2::TokenStream {
                 // Serialize args
                 #(#serialize_args)*
 
-                Instruction {
+                Ok(Instruction {
                     program_id: *program_id,
                     accounts: #account_metas_expr,
                     data: __ix_data,
-                }
+                })
             }
         };
 

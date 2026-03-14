@@ -32,7 +32,8 @@ async fn main() {
         },
         1_000_000u64, // amount_in
         0u64,         // min_amount_out
-    );
+    )
+    .expect("swap instruction serialization failed");
 
     println!("Swap instruction built:");
     println!("  program_id: {}", ix.program_id);

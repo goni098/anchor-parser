@@ -31,27 +31,41 @@ fn gen_const_value(ty: &IdlType, value: &str) -> proc_macro2::TokenStream {
     match ty {
         IdlType::Pubkey => {
             // value is a base58-encoded public key
-            let bytes = bs58::decode(value)
-                .into_vec()
-                .unwrap_or_else(|e| panic!("Invalid base58 pubkey constant '{}': {}", value, e));
-            assert_eq!(
-                bytes.len(),
-                32,
-                "Pubkey must be 32 bytes, got {}",
-                bytes.len()
-            );
+            let bytes = match bs58::decode(value).into_vec() {
+                Ok(b) => b,
+                Err(e) => {
+                    let msg = format!("Invalid base58 pubkey constant '{}': {}", value, e);
+                    return quote! { compile_error!(#msg) };
+                }
+            };
+            if bytes.len() != 32 {
+                let msg = format!(
+                    "Pubkey constant '{}' must decode to 32 bytes, got {}",
+                    value,
+                    bytes.len()
+                );
+                return quote! { compile_error!(#msg) };
+            }
             let byte_lits = bytes.iter().copied();
             quote! { Pubkey::new_from_array([#(#byte_lits),*]) }
         }
         IdlType::Bytes => {
             // value is e.g. "[97, 98, 99]"
-            let tokens: proc_macro2::TokenStream = value.parse().unwrap();
-            quote! { &#tokens }
+            match value.parse::<proc_macro2::TokenStream>() {
+                Ok(tokens) => quote! { &#tokens },
+                Err(e) => {
+                    let msg = format!("Invalid bytes constant value '{}': {}", value, e);
+                    quote! { compile_error!(#msg) }
+                }
+            }
         }
         // For everything else, the value is already a valid Rust expression
-        _ => {
-            let tokens: proc_macro2::TokenStream = value.parse().unwrap();
-            quote! { #tokens }
-        }
+        _ => match value.parse::<proc_macro2::TokenStream>() {
+            Ok(tokens) => quote! { #tokens },
+            Err(e) => {
+                let msg = format!("Invalid constant value '{}': {}", value, e);
+                quote! { compile_error!(#msg) }
+            }
+        },
     }
 }

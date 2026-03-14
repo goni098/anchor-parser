@@ -448,7 +448,7 @@ mod tests {
                 program,
             },
             liquidity_parameter.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -528,7 +528,7 @@ mod tests {
             },
             liquidity_parameter.clone(),
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -617,7 +617,7 @@ mod tests {
                 program,
             },
             liquidity_parameter.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -704,7 +704,7 @@ mod tests {
             },
             liquidity_parameter.clone(),
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -780,7 +780,7 @@ mod tests {
                 program,
             },
             liquidity_parameter.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -864,7 +864,7 @@ mod tests {
                 program,
             },
             liquidity_parameter.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -935,7 +935,7 @@ mod tests {
                 program,
             },
             liquidity_parameter.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1004,7 +1004,7 @@ mod tests {
                 program,
             },
             parameter.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1072,7 +1072,7 @@ mod tests {
             },
             liquidity_parameter.clone(),
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1142,7 +1142,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1222,7 +1222,7 @@ mod tests {
             min_bin_id,
             max_bin_id,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1286,7 +1286,7 @@ mod tests {
                 program,
             },
             reward_index,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1357,7 +1357,7 @@ mod tests {
             min_bin_id,
             max_bin_id,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1394,7 +1394,7 @@ mod tests {
                 rent_receiver,
                 signer,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1431,7 +1431,7 @@ mod tests {
                 signer,
                 rent_receiver,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1483,7 +1483,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1526,7 +1526,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1569,7 +1569,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1609,7 +1609,7 @@ mod tests {
                 signer,
                 rent_receiver,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1649,7 +1649,7 @@ mod tests {
                 signer,
                 rent_receiver,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1689,7 +1689,7 @@ mod tests {
                 operator,
                 signer,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1735,7 +1735,7 @@ mod tests {
                 system_program,
             },
             permission,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1787,7 +1787,7 @@ mod tests {
             },
             length_to_remove,
             side,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1824,7 +1824,7 @@ mod tests {
             &program_id,
             &instructions::ForIdlTypeGenerationDoNotCallAccounts { dummy_zc_account },
             _ix.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1892,7 +1892,7 @@ mod tests {
             amount,
             carry_forward,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1938,7 +1938,7 @@ mod tests {
                 program,
             },
             bin_id,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1984,7 +1984,7 @@ mod tests {
                 program,
             },
             length_to_add,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2039,7 +2039,7 @@ mod tests {
             },
             length_to_add,
             side,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2091,7 +2091,7 @@ mod tests {
                 program,
             },
             minimum_upper_bin_id,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2134,7 +2134,7 @@ mod tests {
                 system_program,
             },
             index,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2177,7 +2177,7 @@ mod tests {
                 system_program,
                 rent,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2260,7 +2260,7 @@ mod tests {
                 program,
             },
             params.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2350,7 +2350,7 @@ mod tests {
                 program,
             },
             params.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2425,7 +2425,7 @@ mod tests {
             },
             active_id,
             bin_step,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2504,7 +2504,7 @@ mod tests {
                 program,
             },
             params.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2593,7 +2593,7 @@ mod tests {
                 program,
             },
             ix_data.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2651,7 +2651,7 @@ mod tests {
             },
             lower_bin_id,
             width,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2706,7 +2706,7 @@ mod tests {
             },
             lower_bin_id,
             width,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2779,7 +2779,7 @@ mod tests {
             width,
             fee_owner,
             lock_release_point,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2840,7 +2840,7 @@ mod tests {
             },
             lower_bin_id,
             width,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2898,7 +2898,7 @@ mod tests {
                 system_program,
             },
             ix.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -2967,7 +2967,7 @@ mod tests {
             reward_index,
             reward_duration,
             funder,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3013,7 +3013,7 @@ mod tests {
                 payer,
                 system_program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3071,7 +3071,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3169,7 +3169,7 @@ mod tests {
             },
             params.clone(),
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3244,7 +3244,7 @@ mod tests {
                 event_authority,
                 program,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3323,7 +3323,7 @@ mod tests {
                 program,
             },
             bin_liquidity_removal.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3403,7 +3403,7 @@ mod tests {
             },
             bin_liquidity_removal.clone(),
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3487,7 +3487,7 @@ mod tests {
             from_bin_id,
             to_bin_id,
             bps_to_remove,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3572,7 +3572,7 @@ mod tests {
             to_bin_id,
             bps_to_remove,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3612,7 +3612,7 @@ mod tests {
                 operator,
                 signer,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3649,7 +3649,7 @@ mod tests {
                 operator,
                 signer,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3686,7 +3686,7 @@ mod tests {
                 operator,
                 signer,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3720,7 +3720,7 @@ mod tests {
             &program_id,
             &instructions::SetActivationPointAccounts { lb_pair, signer },
             activation_point,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3760,7 +3760,7 @@ mod tests {
                 signer,
             },
             status,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3794,7 +3794,7 @@ mod tests {
             &program_id,
             &instructions::SetPairStatusPermissionlessAccounts { lb_pair, signer },
             status,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3828,7 +3828,7 @@ mod tests {
             &program_id,
             &instructions::SetPreActivationDurationAccounts { lb_pair, signer },
             pre_activation_duration,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3862,7 +3862,7 @@ mod tests {
             &program_id,
             &instructions::SetPreActivationSwapAddressAccounts { lb_pair, signer },
             pre_activation_swap_address,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -3939,7 +3939,7 @@ mod tests {
             },
             amount_in,
             min_amount_out,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4023,7 +4023,7 @@ mod tests {
             amount_in,
             min_amount_out,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4100,7 +4100,7 @@ mod tests {
             },
             max_in_amount,
             out_amount,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4184,7 +4184,7 @@ mod tests {
             max_in_amount,
             out_amount,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4264,7 +4264,7 @@ mod tests {
             amount_in,
             active_id,
             max_price_impact_bps,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4351,7 +4351,7 @@ mod tests {
             active_id,
             max_price_impact_bps,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4401,7 +4401,7 @@ mod tests {
                 program,
             },
             fee_parameter.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4453,7 +4453,7 @@ mod tests {
                 program,
             },
             fee_parameter.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4496,7 +4496,7 @@ mod tests {
             },
             min_bin_id,
             max_bin_id,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4539,7 +4539,7 @@ mod tests {
                 bin_array_upper,
                 owner,
             },
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4582,7 +4582,7 @@ mod tests {
                 program,
             },
             operator,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4634,7 +4634,7 @@ mod tests {
             },
             reward_index,
             new_duration,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4683,7 +4683,7 @@ mod tests {
             },
             reward_index,
             new_funder,
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4748,7 +4748,7 @@ mod tests {
             },
             reward_index,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4819,7 +4819,7 @@ mod tests {
             max_amount_x,
             max_amount_y,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -4878,7 +4878,7 @@ mod tests {
             },
             max_amount,
             remaining_accounts_info.clone(),
-        );
+        ).unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,

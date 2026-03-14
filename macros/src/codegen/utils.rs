@@ -37,29 +37,10 @@ fn gen_event_enum(idl: &Idl) -> proc_macro2::TokenStream {
         })
         .collect();
 
-    let from_logs_arms: Vec<_> = idl
-        .events
-        .iter()
-        .map(|ev| {
-            let name = format_ident!("{}", ev.name);
-            let disc = gen_discriminator(&ev.discriminator);
-            let disc_len = ev.discriminator.len();
-            quote! {
-                {
-                    const __DISC: [u8; #disc_len] = #disc;
-                    if data.len() >= #disc_len && data[..#disc_len] == __DISC {
-                        if let Ok(inner) = ::anchor_parser::__private::BorshDeserialize::try_from_slice(
-                            &data[#disc_len..],
-                        ) {
-                            return Some(Event::#name(inner));
-                        }
-                    }
-                }
-            }
-        })
-        .collect();
-
-    let from_cpi_arms: Vec<_> = idl
+    // The matching logic is identical for both emit! and emit_cpi! logs:
+    // each receives a decoded byte slice with the CPI tag already stripped,
+    // so we build the arms once and reuse them.
+    let discriminator_arms: Vec<_> = idl
         .events
         .iter()
         .map(|ev| {
@@ -102,7 +83,7 @@ fn gen_event_enum(idl: &Idl) -> proc_macro2::TokenStream {
                     .filter_map(|log| {
                         let data_str = log.as_ref().strip_prefix("Program data: ")?;
                         let data = ::anchor_parser::__private::base64_decode(data_str)?;
-                        #(#from_logs_arms)*
+                        #(#discriminator_arms)*
                         None
                     })
                     .collect()
@@ -129,7 +110,7 @@ fn gen_event_enum(idl: &Idl) -> proc_macro2::TokenStream {
                             return None;
                         }
                         let data = &raw[CPI_TAG_LEN..];
-                        #(#from_cpi_arms)*
+                        #(#discriminator_arms)*
                         None
                     })
                     .collect()
