@@ -25,7 +25,7 @@ required.
 
 ```toml
 [dependencies]
-anchor-parser = "0.1.4"
+anchor-parser = "2.0.0"
 ```
 
 ## Quick start
