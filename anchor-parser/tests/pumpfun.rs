@@ -63,6 +63,7 @@ mod tests {
             complete: false,
             creator: Pubkey::new_unique(),
             is_mayhem_mode: false,
+            is_cashback_coin: false,
         };
 
         let mut data = Vec::new();
@@ -108,6 +109,7 @@ mod tests {
             complete: true,
             creator: Pubkey::new_unique(),
             is_mayhem_mode: false,
+            is_cashback_coin: false,
         };
 
         let mut data = Vec::new();
@@ -201,6 +203,8 @@ mod tests {
             last_update_timestamp: 1700000000,
             ix_name: "buy".to_string(),
             mayhem_mode: false,
+            cashback_fee_basis_points: 0,
+            cashback: 0,
         };
 
         let mut event_data = Vec::new();
@@ -245,6 +249,7 @@ mod tests {
             token_total_supply: 1_000_000_000_000_000,
             token_program: Pubkey::new_unique(),
             is_mayhem_mode: false,
+            is_cashback_enabled: false,
         };
 
         let mut event_data = Vec::new();
@@ -302,6 +307,8 @@ mod tests {
             last_update_timestamp: 1700000001,
             ix_name: "sell".to_string(),
             mayhem_mode: false,
+            cashback_fee_basis_points: 0,
+            cashback: 0,
         };
 
         let mut event_data = Vec::new();
@@ -354,6 +361,8 @@ mod tests {
             last_update_timestamp: 100,
             ix_name: "buy".to_string(),
             mayhem_mode: false,
+            cashback_fee_basis_points: 0,
+            cashback: 0,
         };
         let mut td = Vec::new();
         td.extend_from_slice(&TradeEvent::DISCRIMINATOR);
@@ -463,7 +472,8 @@ mod tests {
                 program,
             },
             creator,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -515,7 +525,8 @@ mod tests {
                 program,
             },
             idl_authority,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -588,7 +599,8 @@ mod tests {
             seconds_in_a_day,
             day_number,
             pump_token_supply_per_day,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -673,7 +685,8 @@ mod tests {
             amount,
             max_sol_cost,
             track_volume.clone(),
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -758,7 +771,8 @@ mod tests {
             spendable_sol_in,
             min_tokens_out,
             track_volume.clone(),
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -820,7 +834,8 @@ mod tests {
                 program,
                 payer,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -858,7 +873,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -899,7 +915,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -981,7 +998,8 @@ mod tests {
             symbol.clone(),
             uri.clone(),
             creator,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1020,6 +1038,7 @@ mod tests {
         let uri = "test".to_string();
         let creator = Pubkey::from([17; 32]);
         let is_mayhem_mode = false;
+        let is_cashback_enabled = types::OptionBool(false);
 
         let mut expected_data: Vec<u8> = vec![214, 144, 76, 236, 95, 139, 49, 180];
         borsh::BorshSerialize::serialize(&name, &mut expected_data).unwrap();
@@ -1027,6 +1046,7 @@ mod tests {
         borsh::BorshSerialize::serialize(&uri, &mut expected_data).unwrap();
         borsh::BorshSerialize::serialize(&creator, &mut expected_data).unwrap();
         borsh::BorshSerialize::serialize(&is_mayhem_mode, &mut expected_data).unwrap();
+        borsh::BorshSerialize::serialize(&is_cashback_enabled, &mut expected_data).unwrap();
 
         let expected_accounts = vec![
             AccountMeta::new(mint, true),
@@ -1072,7 +1092,9 @@ mod tests {
             uri.clone(),
             creator,
             is_mayhem_mode,
-        ).unwrap();
+            is_cashback_enabled,
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1119,7 +1141,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1160,7 +1183,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1198,7 +1222,8 @@ mod tests {
                 sharing_config,
                 creator_vault,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1242,7 +1267,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1277,7 +1303,8 @@ mod tests {
                 user,
                 system_program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1375,7 +1402,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1416,7 +1444,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1492,7 +1521,8 @@ mod tests {
             },
             amount,
             min_sol_output,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1544,7 +1574,8 @@ mod tests {
                 program,
             },
             creator,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1594,7 +1625,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1635,7 +1667,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1710,7 +1743,8 @@ mod tests {
             creator_fee_basis_points,
             set_creator_authority,
             admin_set_creator_authority,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1753,7 +1787,8 @@ mod tests {
                 program,
             },
             whitelist_pda,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1794,7 +1829,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1837,7 +1873,8 @@ mod tests {
                 program,
             },
             enabled,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1880,7 +1917,8 @@ mod tests {
                 program,
             },
             enabled,
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1921,7 +1959,8 @@ mod tests {
                 event_authority,
                 program,
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let expected_ix = solana_sdk::instruction::Instruction::new_with_bytes(
             program_id,
@@ -1958,5 +1997,36 @@ mod tests {
             bonding_curve.creator,
             solana_sdk::pubkey!("HeFU8pcfNU3UaN4MmpXBgPhTmxx9CKsnvsxgfp7vJmnn")
         );
+    }
+
+    #[tokio::test]
+    async fn test_parse_events_from_onchain_tx() {
+        use pumpfun::utils::Event;
+        use solana_client::rpc_config::RpcTransactionConfig;
+
+        let client = RpcClient::new("https://api.mainnet-beta.solana.com".to_string());
+        let signature =
+            "4jD6jHWj8As6Da65KgWHSoJgFnmR8CdQqy3EXB1NRroSTtFnkPHxixZbTaLpAckEGBPzVjoQzLvwHSjzCnds9ggS"
+                .parse()
+                .unwrap();
+
+        let tx = client
+            .get_transaction_with_config(
+                &signature,
+                RpcTransactionConfig {
+                    max_supported_transaction_version: Some(0),
+                    ..Default::default()
+                },
+            )
+            .await
+            .unwrap();
+
+        let logs = tx.transaction.meta.unwrap().log_messages.unwrap();
+
+        dbg!(&logs);
+
+        let events = Event::from_logs(&logs);
+
+        dbg!(events);
     }
 }

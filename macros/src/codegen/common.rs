@@ -69,13 +69,14 @@ pub fn convert_idl_type_to_tokens(ty: &IdlType, is_const: bool) -> proc_macro2::
                 let generic_args = generics.iter().map(|g| match g {
                     IdlGenericArg::Type { ty } => convert_idl_type_to_tokens(ty, is_const),
                     IdlGenericArg::Const { value } => {
-                        let tokens = value.parse::<proc_macro2::TokenStream>().unwrap_or_else(
-                            |e| {
-                                let msg =
-                                    format!("Invalid generic const value '{}': {}", value, e);
-                                quote! { compile_error!(#msg) }
-                            },
-                        );
+                        let tokens =
+                            value
+                                .parse::<proc_macro2::TokenStream>()
+                                .unwrap_or_else(|e| {
+                                    let msg =
+                                        format!("Invalid generic const value '{}': {}", value, e);
+                                    quote! { compile_error!(#msg) }
+                                });
                         quote!(#tokens)
                     }
                 });
