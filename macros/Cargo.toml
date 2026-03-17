@@ -1,6 +1,6 @@
 [package]
 name = "anchor-parser-macros"
-version = "2.0.0"
+version = "2.1.0"
 edition = "2024"
 description = "Internal proc-macro implementation detail of anchor-parser. Do not use directly."
 license = "MIT"

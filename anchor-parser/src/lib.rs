@@ -11,7 +11,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! anchor-parser = "2.0.0"
+//! anchor-parser = "2.1.0"
 //! ```
 //!
 //! Place an Anchor IDL JSON file at `<crate-root>/idls/<name>.json`, then:

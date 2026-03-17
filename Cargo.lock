@@ -107,7 +107,7 @@ dependencies = [
 
 [[package]]
 name = "anchor-parser"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anchor-parser-macros",
  "base64 0.22.1",
@@ -133,7 +133,7 @@ dependencies = [
 
 [[package]]
 name = "anchor-parser-macros"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "bs58",
  "heck",
