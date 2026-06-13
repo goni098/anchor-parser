@@ -6,7 +6,7 @@ publish = false
 
 [dependencies]
 anchor-parser = { path = "../anchor-parser" }
-solana-sdk = "3"
+solana-sdk = "4"
 borsh = "1"
 bytemuck = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

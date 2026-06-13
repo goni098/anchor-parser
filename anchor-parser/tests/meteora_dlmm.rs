@@ -1,6 +1,7 @@
 use anchor_parser::declare_program;
 
-declare_program!(meteora_dlmm);
+declare_program!("idls/meteora_dlmm.json");
+use lb_clmm as meteora_dlmm;
 
 #[cfg(test)]
 mod tests {

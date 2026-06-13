@@ -8,7 +8,10 @@ use quote::quote;
 
 /// Generate a complete program module from an Anchor IDL JSON file.
 ///
-/// Searches for `idls/{name}.json` by walking up from `CARGO_MANIFEST_DIR`.
+/// Takes the path to the IDL JSON file as a string literal. Relative paths are
+/// resolved by walking up from `CARGO_MANIFEST_DIR`. The generated module is
+/// named after the IDL's `metadata.name`, falling back to the file name (without
+/// extension) when that is absent.
 ///
 /// # Generated items
 ///
@@ -23,7 +26,8 @@ use quote::quote;
 /// # Example
 ///
 /// ```ignore
-/// anchor_parser::declare_program!(my_program);
+/// // Generates a module named after the IDL's `metadata.name`.
+/// anchor_parser::declare_program!("idls/my_program.json");
 ///
 /// // Use generated types:
 /// use my_program::accounts::MyAccount;
@@ -32,8 +36,8 @@ use quote::quote;
 /// ```
 #[proc_macro]
 pub fn declare_program(input: TokenStream) -> TokenStream {
-    let name = syn::parse_macro_input!(input as syn::Ident);
-    match codegen::generate(&name) {
+    let path = syn::parse_macro_input!(input as syn::LitStr);
+    match codegen::generate(&path.value()) {
         Ok(tokens) => tokens.into(),
         Err(err) => {
             let msg = err.to_string();
