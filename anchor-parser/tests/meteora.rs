@@ -1,6 +1,7 @@
 use anchor_parser::declare_program;
 
-declare_program!(meteora_damm_v2);
+declare_program!("idls/meteora_damm_v2.json");
+use cp_amm as meteora_damm_v2;
 
 #[cfg(test)]
 mod tests {

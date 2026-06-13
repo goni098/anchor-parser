@@ -1,6 +1,7 @@
 use anchor_parser::declare_program;
 
-declare_program!(pumpfun);
+declare_program!("idls/pumpfun.json");
+use pump as pumpfun;
 
 #[cfg(test)]
 mod tests {

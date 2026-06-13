@@ -25,12 +25,13 @@ required.
 
 ```toml
 [dependencies]
-anchor-parser = "2.1.0"
+anchor-parser = "3.0.0"
 ```
 
 ## Quick start
 
-1. Place an Anchor IDL JSON file in an `idls/` directory at your crate root:
+1. Place an Anchor IDL JSON file somewhere under your crate (e.g. an `idls/`
+   directory at your crate root):
 
 ```
 my-crate/
@@ -41,15 +42,19 @@ my-crate/
     └── main.rs
 ```
 
-2. Declare the program:
+2. Declare the program by pointing the macro at the IDL file:
 
 ```rust
 use anchor_parser::declare_program;
 
-declare_program!(my_program);
+declare_program!("idls/my_program.json");
 ```
 
-This generates a `my_program` module with the following sub-modules:
+The generated module is named after the IDL's `metadata.name` (falling back to
+the file name when that is absent). The path is relative to your crate and is
+resolved by walking up to the workspace root, so the examples below assume the
+IDL's `metadata.name` is `my_program`. This generates a `my_program` module with
+the following sub-modules:
 
 | Module | Contents |
 |--------|----------|

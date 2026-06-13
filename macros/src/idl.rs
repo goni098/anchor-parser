@@ -5,7 +5,8 @@ use serde::Deserialize;
 #[allow(dead_code)]
 pub struct Idl {
     pub address: String,
-    pub metadata: IdlMetadata,
+    #[serde(default)]
+    pub metadata: Option<IdlMetadata>,
     #[serde(default)]
     pub docs: Vec<String>,
     pub instructions: Vec<IdlInstruction>,
@@ -24,9 +25,12 @@ pub struct Idl {
 #[derive(Debug, Clone, Deserialize)]
 #[allow(dead_code)]
 pub struct IdlMetadata {
-    pub name: String,
-    pub version: String,
-    pub spec: String,
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub version: Option<String>,
+    #[serde(default)]
+    pub spec: Option<String>,
     #[serde(default)]
     pub description: Option<String>,
 }

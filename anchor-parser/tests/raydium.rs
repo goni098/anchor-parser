@@ -1,6 +1,7 @@
 use anchor_parser::declare_program;
 
-declare_program!(raydium_clmm);
+declare_program!("idls/raydium_clmm.json");
+use amm_v3 as raydium_clmm;
 
 #[cfg(test)]
 mod tests {

@@ -11,14 +11,18 @@
 //!
 //! ```toml
 //! [dependencies]
-//! anchor-parser = "2.1.0"
+//! anchor-parser = "3.0.0"
 //! ```
 //!
-//! Place an Anchor IDL JSON file at `<crate-root>/idls/<name>.json`, then:
+//! Place an Anchor IDL JSON file under your crate (e.g.
+//! `<crate-root>/idls/my_program.json`), then point the macro at it:
 //!
 //! ```ignore
-//! anchor_parser::declare_program!(my_program);
+//! anchor_parser::declare_program!("idls/my_program.json");
 //! ```
+//!
+//! The generated module is named after the IDL's `metadata.name`, falling back
+//! to the file name when that is absent.
 //!
 //! # Generated modules
 //!
@@ -77,7 +81,9 @@
 
 /// Generates a module from an Anchor IDL JSON file.
 ///
-/// Looks for `idls/{name}.json` by walking up from `CARGO_MANIFEST_DIR`.
+/// Takes the path to the IDL JSON file; relative paths are resolved by walking
+/// up from `CARGO_MANIFEST_DIR`. The module is named after the IDL's
+/// `metadata.name`, falling back to the file name when that is absent.
 ///
 /// # Generated items
 ///
@@ -92,7 +98,8 @@
 /// # Example
 ///
 /// ```ignore
-/// anchor_parser::declare_program!(my_program);
+/// // Generates a module named after the IDL's `metadata.name`.
+/// anchor_parser::declare_program!("idls/my_program.json");
 ///
 /// // Now use my_program::accounts, my_program::events, etc.
 /// ```
