@@ -15,11 +15,11 @@ use quote::quote;
 ///
 /// # Generated items
 ///
-/// - **`ID`** — the program's [`Pubkey`](solana_sdk::pubkey::Pubkey)
+/// - **`ID`** — the program's `solana_pubkey::Pubkey`
 /// - **`types`** — shared structs, enums, and type aliases
 /// - **`accounts`** — account structs with discriminator and deserialization
 /// - **`events`** — event structs with `from_logs` / `from_cpi_logs` parsers
-/// - **`instructions`** — builder functions → `Result<`[`Instruction`](solana_sdk::instruction::Instruction)`, io::Error>`
+/// - **`instructions`** — builder functions returning `Result<solana_instruction::Instruction, io::Error>`
 /// - **`constants`** — program constants
 /// - **`utils`** — `Event` / `Account` wrapper enums
 ///

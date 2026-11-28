@@ -5,13 +5,13 @@
 //! [![MIT License](https://img.shields.io/crates/l/anchor-parser.svg)](https://github.com/goni098/anchor-parser/blob/main/LICENSE)
 //!
 //! Generate Rust types and helpers from [Anchor](https://www.anchor-lang.com/) IDL
-//! JSON files using [`solana-sdk`] types directly — no `anchor-lang` dependency required.
+//! JSON files using types from `solana-pubkey` and `solana-instruction`.
 //!
 //! # Quick start
 //!
 //! ```toml
 //! [dependencies]
-//! anchor-parser = "3.0.0"
+//! anchor-parser = "4.0.0"
 //! ```
 //!
 //! Place an Anchor IDL JSON file under your crate (e.g.
@@ -32,7 +32,7 @@
 //! |--------|----------|
 //! | `accounts` | Account structs with [`AccountDeserialize`] and `from_account_data` |
 //! | `events` | Event structs with `from_logs` and `from_cpi_logs` |
-//! | `instructions` | Builder functions returning [`solana_sdk::instruction::Instruction`] |
+//! | `instructions` | Builder functions returning [`solana_instruction::Instruction`] |
 //! | `types` | Shared structs, enums, and type aliases from the IDL |
 //! | `constants` | Program constants with doc comments |
 //! | `utils` | `Event` / `Account` wrapper enums for generic parsing |
@@ -87,10 +87,10 @@
 ///
 /// # Generated items
 ///
-/// - `ID` — program [`Pubkey`](solana_sdk::pubkey::Pubkey)
+/// - `ID` — program [`Pubkey`](solana_pubkey::Pubkey)
 /// - `accounts` — account structs implementing [`AccountDeserialize`]
 /// - `events` — event structs with `from_logs` / `from_cpi_logs`
-/// - `instructions` — builder functions returning [`Instruction`](solana_sdk::instruction::Instruction)
+/// - `instructions` — builder functions returning [`Instruction`](solana_instruction::Instruction)
 /// - `types` — shared structs, enums, and type aliases
 /// - `constants` — program constants
 /// - `utils` — `Event` / `Account` wrapper enums
@@ -135,8 +135,8 @@ pub trait AccountDeserialize: Sized {
 
 #[doc(hidden)]
 pub mod __private {
-    pub use solana_sdk::instruction::{AccountMeta, Instruction};
-    pub use solana_sdk::pubkey::Pubkey;
+    pub use solana_instruction::{AccountMeta, Instruction};
+    pub use solana_pubkey::Pubkey;
 
     pub use borsh::{BorshDeserialize, BorshSerialize};
     pub use bytemuck::{Pod, Zeroable};
