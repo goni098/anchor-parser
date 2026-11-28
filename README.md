@@ -5,8 +5,7 @@
 [![MIT License](https://img.shields.io/crates/l/anchor-parser.svg)](https://github.com/goni098/anchor-parser/blob/main/LICENSE)
 
 Generate Rust types and helpers from [Anchor](https://www.anchor-lang.com/) IDL
-JSON files using **solana-sdk** types directly — no `anchor-lang` dependency
-required.
+JSON files using types from `solana-pubkey` and `solana-instruction`.
 
 ## Features
 
@@ -15,7 +14,7 @@ required.
 - **Events** — Structs with `from_logs` (`emit!`) and `from_cpi_logs`
   (`emit_cpi!`) parsers.
 - **Instructions** — Builder functions that return
-  `solana_sdk::instruction::Instruction`.
+  `solana_instruction::Instruction`.
 - **Types** — Shared structs, enums, and type aliases from the IDL.
 - **Constants** — Program constants with doc comments.
 - **Utils** — `Event` and `Account` wrapper enums for generic parsing across
@@ -25,7 +24,7 @@ required.
 
 ```toml
 [dependencies]
-anchor-parser = "3.0.0"
+anchor-parser = "4.0.0"
 ```
 
 ## Quick start
@@ -132,7 +131,7 @@ let ix = instructions::swap(
     amount,
     min_out,
 );
-// ix: solana_sdk::instruction::Instruction
+// ix: solana_instruction::Instruction
 ```
 
 ### Constants
