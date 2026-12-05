@@ -24,7 +24,7 @@ JSON files using types from `solana-pubkey` and `solana-instruction`.
 
 ```toml
 [dependencies]
-anchor-parser = "5.0.0"
+anchor-parser = "5.1.0"
 ```
 
 ## Quick start
@@ -65,6 +65,22 @@ the following sub-modules:
 | `my_program::utils` | `Event` / `Account` wrapper enums |
 
 The program ID is available as `my_program::ID`.
+
+## WebAssembly
+
+Enable the `wasm` feature to declare support for `wasm32-unknown-unknown` in
+your application:
+
+```toml
+[dependencies]
+anchor-parser = { version = "5.1", features = ["wasm"] }
+```
+
+Use `declare_program!` the same way as on native targets. Cargo selects the
+WASM-compatible dependencies by target, so the feature is optional. On
+`wasm32-unknown-unknown`, `anchor-parser` leaves Solana's optional `rand`
+feature disabled. If the application enables it through another dependency,
+configure the random number backend in the application.
 
 ## Usage
 

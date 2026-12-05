@@ -11,7 +11,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! anchor-parser = "5.0.0"
+//! anchor-parser = "5.1.0"
 //! ```
 //!
 //! Place an Anchor IDL JSON file under your crate (e.g.
