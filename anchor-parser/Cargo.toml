@@ -1,6 +1,6 @@
 [package]
 name = "anchor-parser"
-version = "4.0.0"
+version = "5.0.0"
 edition = "2024"
 description = "Generate Rust types and helpers from Anchor IDL JSON files using Solana types"
 license = "MIT"
@@ -14,7 +14,7 @@ all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
 [dependencies]
-anchor-parser-macros = { path = "../macros", version = "4.0.0" }
+anchor-parser-macros = { path = "../macros", version = "=5.0.0" }
 solana-pubkey = { version = "4", features = ["borsh", "bytemuck", "curve25519", "rand", "serde"] }
 solana-instruction = { version = "4", features = ["bincode", "borsh", "serde", "syscalls"] }
 borsh = "1"

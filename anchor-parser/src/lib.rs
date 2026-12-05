@@ -11,7 +11,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! anchor-parser = "4.0.0"
+//! anchor-parser = "5.0.0"
 //! ```
 //!
 //! Place an Anchor IDL JSON file under your crate (e.g.
@@ -52,6 +52,9 @@
 //! ```
 //!
 //! ## Parsing events
+//!
+//! Event helpers decode payloads using the serialization declared in the IDL.
+//! Events use Borsh by default and also support Bytemuck.
 //!
 //! ```ignore
 //! use my_program::events::SwapEvent;
@@ -139,6 +142,7 @@ pub mod __private {
     pub use solana_pubkey::Pubkey;
 
     pub use borsh::{BorshDeserialize, BorshSerialize};
+    pub use bytemuck;
     pub use bytemuck::{Pod, Zeroable};
 
     #[inline]

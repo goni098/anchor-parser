@@ -168,7 +168,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "anchor-parser"
-version = "4.0.0"
+version = "5.0.0"
 dependencies = [
  "anchor-parser-macros",
  "base64 0.23.1",
@@ -196,7 +196,7 @@ dependencies = [
 
 [[package]]
 name = "anchor-parser-macros"
-version = "4.0.0"
+version = "5.0.0"
 dependencies = [
  "bs58",
  "heck",

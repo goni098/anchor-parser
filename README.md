@@ -12,7 +12,7 @@ JSON files using types from `solana-pubkey` and `solana-instruction`.
 - **Accounts** — Structs with discriminator constants and deserialization
   (Borsh & bytemuck/zero-copy).
 - **Events** — Structs with `from_logs` (`emit!`) and `from_cpi_logs`
-  (`emit_cpi!`) parsers.
+  (`emit_cpi!`) parsers for Borsh and Bytemuck payloads.
 - **Instructions** — Builder functions that return
   `solana_instruction::Instruction`.
 - **Types** — Shared structs, enums, and type aliases from the IDL.
@@ -24,7 +24,7 @@ JSON files using types from `solana-pubkey` and `solana-instruction`.
 
 ```toml
 [dependencies]
-anchor-parser = "4.0.0"
+anchor-parser = "5.0.0"
 ```
 
 ## Quick start
@@ -147,8 +147,8 @@ let prefix = constants::POOL_PREFIX;  // &[u8]
 
 | Method | Source | Input | Decoding |
 |--------|--------|-------|----------|
-| `from_logs` | `emit!` | Transaction log messages | Scans for `"Program data: <base64>"` lines, base64-decodes, skips 8-byte discriminator, borsh-deserializes |
-| `from_cpi_logs` | `emit_cpi!` | Inner instruction data strings | bs58-decodes each string, skips 16 bytes (8-byte CPI event tag + 8-byte discriminator), borsh-deserializes |
+| `from_logs` | `emit!` | Transaction log messages | Base64-decodes `"Program data: <base64>"` lines, matches the IDL discriminator, and decodes the event payload |
+| `from_cpi_logs` | `emit_cpi!` | Inner instruction data strings | Base58-decodes the input, skips the 8-byte CPI event tag, matches the IDL discriminator, and decodes the event payload |
 
 Both methods share the same generic signature:
 
@@ -165,7 +165,7 @@ Anchor's `emit_cpi!` emits events as **self-CPI inner instructions**.
 The instruction data is laid out as:
 
 ```text
-[8 bytes: Anchor CPI event tag] [8 bytes: event discriminator] [borsh payload]
+[8 bytes: Anchor CPI event tag] [event discriminator] [event payload]
 ```
 
 To use `from_cpi_logs`, pass the **bs58-encoded inner instruction data** strings
@@ -176,13 +176,19 @@ To use `from_cpi_logs`, pass the **bs58-encoded inner instruction data** strings
 | Format | Accounts | Events |
 |--------|----------|--------|
 | Borsh | ✅ | ✅ |
-| Bytemuck (zero-copy) | ✅ | — |
+| Bytemuck (zero-copy) | ✅ | ✅ |
 | Bytemuck-unsafe (packed) | ✅ | — |
+
+Event parsers select the decoder from the matching `types[]` entry in the IDL.
+Borsh is the default when `serialization` is omitted. Bytemuck events must
+have a layout that passes `Pod` validation at compile time and a payload that
+matches that layout's size exactly. This includes Anchor v2's
+`#[event(bytemuck)]` for compatible layouts.
 
 ## IDL compatibility
 
-Supports the Anchor IDL JSON format. The IDL file name
-(without `.json`) becomes the Rust module name.
+Supports Anchor IDL spec 0.1.0. The generated module takes its name from
+`metadata.name` and falls back to the IDL file name without `.json`.
 
 ## Tests
 
@@ -190,14 +196,15 @@ Supports the Anchor IDL JSON format. The IDL file name
 cargo test
 ```
 
-The test suite covers four real-world programs (306 tests total):
+The test suite includes four real-world program IDLs and a Bytemuck event fixture:
 
 | Program | IDL | Tests |
 |---------|-----|-------|
-| Pumpfun | `idls/pumpfun.json` | 47 |
-| Meteora DAMM v2 | `idls/meteora_damm_v2.json` | 83 |
+| Pumpfun | `idls/pumpfun.json` | 49 |
+| Meteora DAMM v2 | `idls/meteora_damm_v2.json` | 84 |
 | Meteora DLMM | `idls/meteora_dlmm.json` | 112 |
 | Raydium CLMM | `idls/raydium_clmm.json` | 64 |
+| Bytemuck event | `idls/bytemuck_event.json` | 2 |
 
 ## License
 

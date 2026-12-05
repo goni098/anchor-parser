@@ -37,30 +37,14 @@ fn gen_event_enum(idl: &Idl) -> proc_macro2::TokenStream {
         })
         .collect();
 
-    // The matching logic is identical for both emit! and emit_cpi! logs:
-    // each receives a decoded byte slice with the CPI tag already stripped,
-    // so we build the arms once and reuse them.
-    let discriminator_arms: Vec<_> = idl
-        .events
-        .iter()
-        .map(|ev| {
-            let name = format_ident!("{}", ev.name);
-            let disc = gen_discriminator(&ev.discriminator);
-            let disc_len = ev.discriminator.len();
-            quote! {
-                {
-                    const __DISC: [u8; #disc_len] = #disc;
-                    if data.len() >= #disc_len && data[..#disc_len] == __DISC {
-                        if let Ok(inner) = ::anchor_parser::__private::BorshDeserialize::try_from_slice(
-                            &data[#disc_len..],
-                        ) {
-                            return Some(Event::#name(inner));
-                        }
-                    }
-                }
+    let decode_events = idl.events.iter().map(|ev| {
+        let name = format_ident!("{}", ev.name);
+        quote! {
+            if let Some(inner) = #name::decode(data) {
+                return Some(Self::#name(inner));
             }
-        })
-        .collect();
+        }
+    });
 
     quote! {
         /// Enum wrapping all program event types.
@@ -70,6 +54,11 @@ fn gen_event_enum(idl: &Idl) -> proc_macro2::TokenStream {
         }
 
         impl Event {
+            fn decode(data: &[u8]) -> Option<Self> {
+                #(#decode_events)*
+                None
+            }
+
             /// Parse all program events from `emit!` log lines.
             ///
             /// Matches every `"Program data: <base64>"` line regardless of
@@ -83,8 +72,7 @@ fn gen_event_enum(idl: &Idl) -> proc_macro2::TokenStream {
                     .filter_map(|log| {
                         let data_str = log.as_ref().strip_prefix("Program data: ")?;
                         let data = ::anchor_parser::__private::base64_decode(data_str)?;
-                        #(#discriminator_arms)*
-                        None
+                        Self::decode(&data)
                     })
                     .collect()
             }
@@ -96,7 +84,7 @@ fn gen_event_enum(idl: &Idl) -> proc_macro2::TokenStream {
             /// `tx.meta.innerInstructions[].instructions[].data`).
             ///
             /// The expected binary layout is:
-            /// `[8-byte CPI event tag][8-byte event discriminator][borsh payload]`
+            /// `[8-byte CPI event tag][event discriminator][event payload]`
             pub fn from_cpi_logs<T, I>(logs: T) -> Vec<Self>
             where
                 T: IntoIterator<Item = I>,
@@ -106,12 +94,7 @@ fn gen_event_enum(idl: &Idl) -> proc_macro2::TokenStream {
                 logs.into_iter()
                     .filter_map(|log| {
                         let raw = ::anchor_parser::__private::bs58_decode(log.as_ref())?;
-                        if raw.len() < CPI_TAG_LEN {
-                            return None;
-                        }
-                        let data = &raw[CPI_TAG_LEN..];
-                        #(#discriminator_arms)*
-                        None
+                        Self::decode(raw.get(CPI_TAG_LEN..)?)
                     })
                     .collect()
             }

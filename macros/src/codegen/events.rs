@@ -1,7 +1,7 @@
 use quote::{format_ident, quote};
 
 use super::common::{gen_discriminator, gen_type_def};
-use crate::idl::Idl;
+use crate::idl::{Idl, IdlSerialization};
 
 /// Generate the `events` module with event types, discriminators, and `from_logs`.
 pub fn gen_events_mod(idl: &Idl) -> proc_macro2::TokenStream {
@@ -20,11 +20,46 @@ pub fn gen_events_mod(idl: &Idl) -> proc_macro2::TokenStream {
 
         let struct_def = gen_type_def(ty_def, &idl.types);
 
+        let (derive, decode_payload) = match &ty_def.serialization {
+            IdlSerialization::Borsh => (
+                quote!(),
+                quote!(::anchor_parser::__private::BorshDeserialize::try_from_slice(payload).ok()),
+            ),
+            IdlSerialization::Bytemuck => (
+                quote! {
+                    #[derive(
+                        ::anchor_parser::__private::bytemuck::Zeroable,
+                        ::anchor_parser::__private::bytemuck::Pod
+                    )]
+                    #[bytemuck(crate = "::anchor_parser::__private::bytemuck")]
+                },
+                quote! {
+                    if payload.len() != ::std::mem::size_of::<Self>() {
+                        return None;
+                    }
+                    Some(::anchor_parser::__private::bytemuck_read(payload))
+                },
+            ),
+            serialization => {
+                let msg = format!(
+                    "IDL error: event '{}' uses unsupported serialization {serialization:?}",
+                    ev.name
+                );
+                return quote! { compile_error!(#msg); };
+            }
+        };
+
         quote! {
+            #derive
             #struct_def
 
             impl #name {
                 pub const DISCRIMINATOR: [u8; #disc_len] = #disc;
+
+                pub(super) fn decode(data: &[u8]) -> Option<Self> {
+                    let payload = data.strip_prefix(Self::DISCRIMINATOR.as_slice())?;
+                    #decode_payload
+                }
 
                 /// Parse all occurrences of this event from `emit!` log lines.
                 ///
@@ -39,16 +74,7 @@ pub fn gen_events_mod(idl: &Idl) -> proc_macro2::TokenStream {
                         .filter_map(|log| {
                             let data_str = log.as_ref().strip_prefix("Program data: ")?;
                             let data = ::anchor_parser::__private::base64_decode(data_str)?;
-                            if data.len() < #disc_len {
-                                return None;
-                            }
-                            if data[..#disc_len] != Self::DISCRIMINATOR {
-                                return None;
-                            }
-                            ::anchor_parser::__private::BorshDeserialize::try_from_slice(
-                                &data[#disc_len..],
-                            )
-                            .ok()
+                            Self::decode(&data)
                         })
                         .collect()
                 }
@@ -61,7 +87,7 @@ pub fn gen_events_mod(idl: &Idl) -> proc_macro2::TokenStream {
                 /// `tx.meta.innerInstructions[].instructions[].data`).
                 ///
                 /// The expected binary layout is:
-                /// `[8-byte CPI event tag][8-byte event discriminator][borsh payload]`
+                /// `[8-byte CPI event tag][event discriminator][event payload]`
                 pub fn from_cpi_logs<T, I>(logs: T) -> Vec<Self>
                 where
                     T: IntoIterator<Item = I>,
@@ -71,16 +97,7 @@ pub fn gen_events_mod(idl: &Idl) -> proc_macro2::TokenStream {
                     logs.into_iter()
                         .filter_map(|log| {
                             let raw = ::anchor_parser::__private::bs58_decode(log.as_ref())?;
-                            if raw.len() < CPI_TAG_LEN + #disc_len {
-                                return None;
-                            }
-                            if raw[CPI_TAG_LEN..CPI_TAG_LEN + #disc_len] != Self::DISCRIMINATOR {
-                                return None;
-                            }
-                            ::anchor_parser::__private::BorshDeserialize::try_from_slice(
-                                &raw[CPI_TAG_LEN + #disc_len..],
-                            )
-                            .ok()
+                            Self::decode(raw.get(CPI_TAG_LEN..)?)
                         })
                         .collect()
                 }

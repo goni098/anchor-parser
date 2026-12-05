@@ -1,0 +1,26 @@
+{
+  "address": "GL1Z1SKER9eAWHhnKbTiMUHZF2NuDJzeVs34PV7TiXmZ",
+  "metadata": { "name": "bytemuck_event", "spec": "0.1.0" },
+  "instructions": [],
+  "events": [
+    {
+      "name": "Deposited",
+      "discriminator": [111, 141, 26, 45, 161, 35, 100, 57]
+    }
+  ],
+  "types": [
+    {
+      "name": "Deposited",
+      "serialization": "bytemuck",
+      "repr": { "kind": "c" },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "depositor", "type": "pubkey" },
+          { "name": "mint", "type": "pubkey" },
+          { "name": "amount", "type": "u64" }
+        ]
+      }
+    }
+  ]
+}
